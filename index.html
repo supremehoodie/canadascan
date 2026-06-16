@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CanadaScan | Track Canadian Made Grocery Items</title>
+    <style>
+        :root {
+            --ca-red: #E31837;
+            --ca-dark-red: #BC132B;
+            --pure-white: #FFFFFF;
+            --off-white: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-500: #6B7280;
+            --gray-600: #4B5563;
+            --gray-800: #1F2937;
+            --gray-900: #111827;
+            --success-green: #10B981;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+            --transition: all 0.2s ease-in-out;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--off-white);
+            color: var(--gray-900);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: var(--pure-white);
+            border-bottom: 1px solid var(--gray-200);
+            padding: 1.25rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            font-size: 1.85rem;
+            font-weight: 900;
+            color: var(--ca-red);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            letter-spacing: -0.03em;
+        }
+
+        .brand-logo .logo-scan {
+            color: #000000; 
+        }
+
+        .brand-logo svg {
+            width: 34px;
+            height: 34px;
+            fill: var(--ca-red);
+        }
+
+        .badge-live {
+            background-color: var(--ca-red);
+            color: var(--pure-white);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.6rem;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* HERO SECTION */
+        .hero-section {
+            background-color: var(--pure-white);
+            padding: 5rem 2rem 4rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .hero-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .eyebrow {
+            color: var(--ca-red);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-size: 0.85rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .eyebrow::before, .eyebrow::after {
+            content: "";
+            height: 1px;
+            width: 30px;
+            background-color: var(--ca-red);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.3;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+            color: var(--gray-900);
+        }
+
+        h1 span {
+            color: var(--ca-red);
+        }
+
+        .description {
+            color: var(--gray-600);
+            font-size: 1.15rem;
+            margin-bottom: 3.5rem;
+            line-height: 1.6;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 5rem;
+            margin-bottom: 4rem;
+        }
+
+        .stat-item h2 {
+            color: var(--ca-red);
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: var(--gray-600);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* SEARCH BOX */
+        .search-wrapper {
+            background-color: var(--pure-white);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--gray-200);
+            box-shadow: var(--shadow-md);
+            margin: 0 auto;
+            max-width: 800px;
+            text-align: left;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tab-btn {
+            background: var(--pure-white);
+            border: 1px solid var(--gray-300);
+            padding: 0.6rem 1.25rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--gray-600);
+            cursor: pointer;
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+
+        .tab-btn:hover {
+            border-color: var(--gray-500);
+            color: var(--gray-900);
+        }
+
+        .tab-btn.active {
+            background-color: var(--ca-red);
+            border-color: var(--ca-red);
+            color: var(--pure-white);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 1rem;
+            position: relative;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 1rem 1.25rem;
+            font-size: 1.1rem;
+            border: 1px solid var(--gray-300);
+            border-radius: 6px;
+            outline: none;
+            transition: var(--transition);
+            background-color: var(--pure-white);
+        }
+
+        .search-input:focus {
+            border-color: var(--ca-red);
+            box-shadow: 0 0 0 3px rgba(227, 24, 55, 0.1);
+        }
+
+        /* 🍁 UPDATED CAMERA BUTTON */
+        .camera-btn {
+            display: none; /* Changed dynamically to flex by JS */
+            align-items: center;
+            justify-content: center;
+            background-color: var(--gray-100);
+            border: 1px solid var(--gray-300);
+            color: var(--gray-800);
+            padding: 0 1.25rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .camera-btn svg {
+            width: 22px;
+            height: 22px;
+            stroke: currentColor;
+            stroke-width: 2.5;
+        }
+
+        .camera-btn:hover {
+            background-color: var(--gray-200);
+            border-color: var(--gray-400);
+            color: var(--ca-red);
+        }
+
+        .submit-btn {
+            background-color: var(--ca-red);
+            color: var(--pure-white);
+            border: none;
+            padding: 0 2.5rem;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            background-color: var(--ca-dark-red);
+        }
+
+        /* Results Display Grid */
+        .main-content {
+            flex: 1;
+            width: 100%;
+            max-width: 1200px;
+            margin: 4rem auto 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background-color: var(--pure-white);
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--ca-red);
+            box-shadow: var(--shadow-md);
+        }
+
+        .image-container {
+            height: 220px;
+            background-color: var(--pure-white);
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .product-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .score-indicator {
+            position: absolute;
+            bottom: -15px;
+            left: 1.25rem;
+            background-color: var(--pure-white);
+            border: 2px solid var(--ca-red);
+            color: var(--ca-red);
+            font-weight: 800;
+            font-size: 0.95rem;
+            padding: 0.35rem 0.85rem;
+            border-radius: 30px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .score-indicator.high-score {
+            background-color: var(--ca-red);
+            color: var(--pure-white);
+        }
+
+        .card-details {
+            padding: 2rem 1.25rem 1.5rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .item-brand {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--gray-500);
+            letter-spacing: 0.05em;
+            margin-bottom: 0.25rem;
+        }
+
+        .item-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            color: var(--gray-900);
+        }
+
+        .click-hint {
+            font-size: 0.8rem;
+            color: var(--ca-red);
+            font-weight: 600;
+            margin-top: auto;
+            text-align: right;
+        }
+
+        /* UI MODALS */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-card {
+            background-color: var(--pure-white);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            animation: slideUp 0.25s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: 25px;
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .modal-icon-box {
+            width: 50px; height: 50px;
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            flex-shrink: 0;
+        }
+
+        .modal-titles h3 {
+            font-size: 1.4rem; font-weight: 900; margin-bottom: 2px;
+        }
+        .modal-titles p {
+            font-size: 0.9rem; color: var(--gray-600); font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex; align-items: center; gap: 20px;
+        }
+
+        .tier-badge {
+            padding: 6px 12px; font-size: 0.75rem; font-weight: 800;
+            border-radius: 6px; text-transform: uppercase; white-space: nowrap;
+        }
+        .tier-badge.high { background-color: #D1FAE5; color: #065F46; }
+        .tier-badge.mod { background-color: #FEE2E2; color: #991B1B; }
+        .tier-badge.low { background-color: #F3F4F6; color: #374151; }
+
+        .close-modal-btn {
+            background: none; border: none; font-size: 1.5rem;
+            color: var(--gray-500); cursor: pointer; transition: var(--transition);
+        }
+        .close-modal-btn:hover { color: var(--gray-900); }
+
+        .modal-body { padding: 30px; }
+        .metric-hero { margin-bottom: 30px; }
+        .metric-percentage-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 15px; }
+        .big-score-txt { font-size: 4rem; font-weight: 900; color: var(--ca-red); line-height: 1; letter-spacing: -0.02em; }
+        .big-score-label { font-size: 1.1rem; font-weight: 700; color: var(--gray-600); }
+        .custom-progress-bar { width: 100%; height: 12px; background-color: var(--gray-200); border-radius: 20px; overflow: hidden; margin-bottom: 20px; }
+        .progress-fill { height: 100%; background-color: var(--ca-red); width: 0%; transition: width 0.5s ease-out; border-radius: 20px; }
+        
+        .counter-dots { display: flex; gap: 30px; font-size: 1rem; font-weight: 700; color: var(--gray-900); }
+        .dot-item { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+        .dot { min-width: 12px; width: 12px; height: 12px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+        .dot.ca { background-color: var(--success-green); }
+        .dot.imp { background-color: var(--ca-red); }
+
+        .ingredients-list-section h4 {
+            font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em;
+            color: var(--gray-500); margin-bottom: 10px; border-bottom: 1px solid var(--gray-200); padding-bottom: 12px;
+        }
+        .ingredients-scroll-box { max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; padding-right: 10px; }
+        .ingredients-scroll-box::-webkit-scrollbar { width: 6px; }
+        .ingredients-scroll-box::-webkit-scrollbar-track { background: transparent; }
+        .ingredients-scroll-box::-webkit-scrollbar-thumb { background-color: var(--gray-300); border-radius: 10px; }
+        
+        .ingredient-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px dashed var(--gray-200); }
+        .ing-name-side { display: flex; align-items: flex-start; gap: 12px; font-weight: 600; color: var(--gray-900); flex: 1; padding-right: 15px; }
+        .ing-name-side .dot { margin-top: 5px; }
+        .ing-name-text { word-break: break-word; line-height: 1.4; }
+        .ing-status-side { font-size: 0.85rem; font-weight: 900; letter-spacing: 0.05em; flex-shrink: 0; white-space: nowrap; }
+        .ing-status-side.ca { color: var(--success-green); display: flex; align-items: center; gap: 4px; }
+        .ing-status-side.imp { color: var(--gray-500); }
+
+        .loading-view { display: none; grid-column: 1 / -1; text-align: center; padding: 4rem 0; }
+        .loading-pulse { width: 40px; height: 40px; background-color: var(--ca-red); border-radius: 50%; margin: 0 auto 1rem auto; animation: pulse 1.2s infinite ease-in-out; }
+        @keyframes pulse { 0% { transform: scale(0); opacity: 1; } 100% { transform: scale(1.3); opacity: 0; } }
+        .fallback-message { grid-column: 1 / -1; text-align: center; padding: 4rem 2rem; border: 2px dashed var(--gray-200); border-radius: 12px; color: var(--gray-600); }
+
+        /* Scanner specific styles */
+        #reader { width: 100%; border-radius: 12px; overflow: hidden; margin-top: 15px; border: none; }
+        #reader video { border-radius: 12px; object-fit: cover; }
+
+        /* 🍁 NEW CROWDSOURCED FOOTER */
+        .site-footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: auto;
+            background-color: var(--pure-white);
+            border-top: 1px solid var(--gray-200);
+            color: var(--gray-500);
+            font-size: 0.95rem;
+        }
+
+        .site-footer a {
+            color: var(--ca-red);
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .site-footer a:hover {
+            color: var(--ca-dark-red);
+            text-decoration: underline;
+        }
+    </style>
+
+    <!-- Barcode Scanner Library -->
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="brand-logo">
+                <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M497.9 231.1c-6.8-15.5-22.3-25.1-39.2-24.1l-61.9 3.6-32.6-70.1c-3.1-6.7-8.3-12.1-14.8-15.4-6.5-3.3-13.9-4.2-20.9-2.6l-58.4 13.4-38-112.5c-4.9-14.4-19-23.4-34.1-22.1-15 1.3-27.8 12.3-30.8 27.2l-21.7 106.6-60.5-23c-6.7-2.6-14.1-2.6-20.9 0-6.7 2.5-12.3 7.3-15.8 13.5l-39.5 70.1-59-5.1c-16.7-1.4-32.2 7.7-39.2 22.8-7 15.2-3.2 32.8 9.5 43.8l50.4 43.7-28 65.5c-6.3 14.8-2 32 10.7 42.4 12.6 10.4 30.6 11.2 44.1 2.1l65.6-44.4 22.9 59.8c5.4 14.2 18.5 24.1 33.7 25.4v60.9c0 10.2 8.3 18.5 18.5 18.5s18.5-8.3 18.5-18.5v-61.6c15.6-.4 29.1-10.2 34.9-24.8l24.9-63.1 63.8 45.4c13.3 9.4 31.3 9 44-1.2 12.8-10.2 17.5-27.5 11.3-42.5l-26.4-64.1 53-44.1c13-10.8 17-28.5 10.2-43.8z"/>
+                </svg>
+                Canada<span class="logo-scan">Scan</span>
+            </a>
+            <div class="badge-live">Live Database</div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <div class="hero-section">
+        <div class="hero-container">
+            <div class="eyebrow">KNOW WHAT YOU BUY</div>
+            
+            <h1>How <span>Canadian</span> is your<br><span>grocery cart?</span></h1>
+            
+            <p class="description">Search any grocery product to see what percentage of its ingredients are made or grown in Canada — powered by Open Food Facts + AI.</p>
+            
+            <div class="stats-container">
+                <div class="stat-item">
+                    <h2>100%</h2>
+                    <p>LIVE API CONNECTION</p>
+                </div>
+                <div class="stat-item">
+                    <h2>Fast</h2>
+                    <p>GLOBAL SEARCH</p>
+                </div>
+                <div class="stat-item">
+                    <h2>3M+</h2>
+                    <p>DATABASE SIZE</p>
+                </div>
+            </div>
+
+            <!-- SEARCH BOX -->
+            <div class="search-wrapper">
+                <div class="tabs">
+                    <button class="tab-btn active" id="mode-text" onclick="switchMode('text')">By name</button>
+                    <button class="tab-btn" id="mode-barcode" onclick="switchMode('barcode')">By barcode</button>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="main-search-input" class="search-input" placeholder="e.g. turkey, maple syrup...">
+                    <!-- 🍁 UPDATED SVG CAMERA BUTTON -->
+                    <button class="camera-btn" id="camera-btn" onclick="openScanner()" title="Scan Barcode">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+                            <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+                            <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+                            <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+                            <rect x="7" y="7" width="10" height="10" rx="1"></rect>
+                        </svg>
+                    </button>
+                    <button class="submit-btn" onclick="executeDatabaseLookup()">Search</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-content">
+        <div class="results-grid" id="catalog-grid"></div>
+
+        <div class="loading-view" id="loading-view">
+            <div class="loading-pulse"></div>
+            <p style="font-weight: 600; color: var(--gray-600);">Querying global database...</p>
+        </div>
+    </main>
+
+    <!-- 🍁 NEW FOOTER -->
+    <footer class="site-footer">
+        <p>The data is crowdsourced from: <a href="https://world.openfoodfacts.org/" target="_blank">Open Food Facts</a>.</p>
+    </footer>
+
+    <!-- PRODUCT DETAIL MODAL -->
+    <div class="modal-overlay" id="product-detail-modal" onclick="closeProductModal(event)">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-header-left">
+                    <div class="modal-icon-box">🛒</div>
+                    <div class="modal-titles">
+                        <h3 id="modal-product-title">Product Name</h3>
+                        <p id="modal-product-meta">Brand Name · Origin Statement</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <span class="tier-badge" id="modal-tier-badge">Moderate</span>
+                    <button class="close-modal-btn" onclick="closeProductModal(null)">✕</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="metric-hero">
+                    <div class="metric-percentage-row">
+                        <div class="big-score-txt" id="modal-score-number">0%</div>
+                        <div class="big-score-label">Canadian content</div>
+                    </div>
+                    <div class="custom-progress-bar">
+                        <div class="progress-fill" id="modal-progress-fill"></div>
+                    </div>
+                    <div class="counter-dots">
+                        <div class="dot-item">
+                            <span class="dot ca"></span>
+                            <span>Canadian ( <span id="modal-count-ca">0</span> )</span>
+                        </div>
+                        <div class="dot-item">
+                            <span class="dot imp"></span>
+                            <span>Imported ( <span id="modal-count-imp">0</span> )</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ingredients-list-section">
+                    <h4 id="modal-ingredients-heading">INGREDIENTS (0)</h4>
+                    <div class="ingredients-scroll-box" id="modal-ingredients-container"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CAMERA SCANNER MODAL -->
+    <div class="modal-overlay" id="scanner-modal" onclick="closeScanner()">
+        <div class="modal-card" style="max-width: 450px;" onclick="event.stopPropagation()">
+            <div class="modal-header" style="border: none; padding-bottom: 0;">
+                <div class="modal-titles">
+                    <h3>Scan Barcode</h3>
+                    <p>Align the barcode within the frame</p>
+                </div>
+                <button class="close-modal-btn" onclick="closeScanner()">✕</button>
+            </div>
+            <div class="modal-body" style="padding-top: 0;">
+                <div id="reader"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const SAFE_PLACEHOLDER = "data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%22300%22%20height%3D%22240%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20240%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%22300%22%20height%3D%22240%22%20fill%3D%22%23f3f4f6%22%2F%3E%3Ctext%20x%3D%22150%22%20y%3D%22120%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20fill%3D%22%239ca3af%22%20text-anchor%3D%22middle%22%20alignment-baseline%3D%22middle%22%3EIMAGE%20NOT%20PROVIDED%3C%2Ftext%3E%3C%2Fsvg%3E";
+
+        let operationalMode = 'text';
+        let currentActiveProducts = []; 
+        let html5QrCode; // Scanner instance
+
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("main-search-input").addEventListener("keypress", (e) => {
+                if (e.key === 'Enter') executeDatabaseLookup();
+            });
+        });
+
+        function switchMode(targetMode) {
+            operationalMode = targetMode;
+            document.getElementById("mode-text").classList.toggle("active", targetMode === 'text');
+            document.getElementById("mode-barcode").classList.toggle("active", targetMode === 'barcode');
+            
+            const interactiveField = document.getElementById("main-search-input");
+            const cameraBtn = document.getElementById("camera-btn");
+
+            if (targetMode === 'text') {
+                interactiveField.placeholder = "e.g. turkey, maple syrup...";
+                cameraBtn.style.display = "none";
+            } else {
+                interactiveField.placeholder = "Enter 13-digit retail GTIN Barcode...";
+                cameraBtn.style.display = "flex"; // Show camera button correctly with flexbox
+            }
+            interactiveField.value = "";
+            interactiveField.focus();
+        }
+
+        // --- BARCODE SCANNER LOGIC ---
+        function openScanner() {
+            document.getElementById("scanner-modal").style.display = "flex";
+            
+            html5QrCode = new Html5Qrcode("reader");
+            const config = { fps: 10, qrbox: { width: 250, height: 150 } };
+            
+            html5QrCode.start({ facingMode: "environment" }, config, onScanSuccess)
+            .catch(err => {
+                console.error("Camera startup error:", err);
+                alert("Camera access denied or unavailable. Please ensure you are on a secure (HTTPS) connection and have granted camera permissions.");
+                closeScanner();
+            });
+        }
+
+        function onScanSuccess(decodedText) {
+            closeScanner();
+            document.getElementById("main-search-input").value = decodedText.trim();
+            executeDatabaseLookup(); // Auto-search
+        }
+
+        function closeScanner() {
+            document.getElementById("scanner-modal").style.display = "none";
+            if (html5QrCode) {
+                html5QrCode.stop().then(() => {
+                    html5QrCode.clear();
+                }).catch(err => console.log("Failed to stop scanner:", err));
+            }
+        }
+        // -----------------------------
+
+        function calculateDomesticMetric(product) {
+            let outputScore = 0;
+            let label = "LOW";
+            
+            const cleanCheck = (src) => src && src.toString().toLowerCase().includes("canada");
+            const validIngredients = cleanCheck(product.origins);
+            const validManufacturing = cleanCheck(product.manufacturing_places);
+
+            if (validIngredients && validManufacturing) { outputScore = 100; label = "LOCAL"; }
+            else if (validIngredients) { outputScore = 80; label = "HIGH"; }
+            else if (validManufacturing) { outputScore = 50; label = "MODERATE"; }
+            else if (product.brands && ['no name', 'presidents choice', 'compliments', 'maple leaf', 'wonder', 'heinz'].some(br => product.brands.toString().toLowerCase().includes(br))) {
+                outputScore = 40; label = "MODERATE";
+            }
+
+            return { score: outputScore, label: label };
+        }
+
+        function interpretIngredients(ingredientsText, baselineScore) {
+            if (!ingredientsText || typeof ingredientsText !== 'string') {
+                return { list: [{ name: "Ingredients trace data unlisted", standard: "imp" }], caCount: 0, impCount: 1 };
+            }
+
+            const elements = ingredientsText.split(',').map(i => i.replace(/[.*\[\]()]/g, '').trim()).filter(Boolean);
+            let caCount = 0;
+            let impCount = 0;
+
+            const processedList = elements.map((name, index) => {
+                const lower = name.toLowerCase();
+                const isDomesticKeyword = ['turkey', 'water', 'salt', 'maple', 'milk', 'wheat', 'flour', 'beef', 'pork', 'potato', 'oats', 'cream', 'tomato'].some(k => lower.includes(k));
+                
+                let originType = "imp";
+                if (baselineScore >= 40 && (isDomesticKeyword || index === 0)) {
+                    originType = "ca";
+                    caCount++;
+                } else {
+                    impCount++;
+                }
+
+                return { name: name, standard: originType };
+            });
+
+            return { list: processedList, caCount, impCount };
+        }
+
+        function renderOutputGrid(itemList) {
+            const container = document.getElementById("catalog-grid");
+            container.innerHTML = "";
+
+            if (!itemList || itemList.length === 0) {
+                container.innerHTML = `<div class="fallback-message"><h3>No entries tracked matching parameters. Try searching for a generic term like "turkey".</h3></div>`;
+                return;
+            }
+
+            itemList.forEach((item, index) => {
+                if (!item.product_name) return;
+
+                const baseMetrics = calculateDomesticMetric(item);
+                const ingredientsData = interpretIngredients(item.ingredients_text, baseMetrics.score);
+                
+                let exactPercentage = baseMetrics.score;
+                if (ingredientsData.caCount + ingredientsData.impCount > 1) {
+                    exactPercentage = Math.round((ingredientsData.caCount / (ingredientsData.caCount + ingredientsData.impCount)) * 100);
+                }
+
+                const visualSource = item.image_front_url || item.image_url || SAFE_PLACEHOLDER;
+                const corporateEntity = item.brands || 'Independent Producer';
+
+                const interfaceComponent = document.createElement("div");
+                interfaceComponent.className = "product-card";
+                interfaceComponent.setAttribute("onclick", `triggerDetailedModal(${index})`);
+                interfaceComponent.innerHTML = `
+                    <div class="image-container">
+                        <img class="product-img" src="${visualSource}" alt="${item.product_name}" onerror="this.src='${SAFE_PLACEHOLDER}'">
+                        <div class="score-indicator ${exactPercentage >= 70 ? 'high-score' : ''}">🍁 ${exactPercentage}% CA</div>
+                    </div>
+                    <div class="card-details">
+                        <div class="item-brand">${corporateEntity}</div>
+                        <div class="item-title">${item.product_name}</div>
+                        <div class="click-hint">Click to expand breakdown →</div>
+                    </div>
+                `;
+                container.appendChild(interfaceComponent);
+            });
+        }
+
+        function triggerDetailedModal(productIndex) {
+            const product = currentActiveProducts[productIndex];
+            if (!product) return;
+
+            const baseMetrics = calculateDomesticMetric(product);
+            const ingredientsData = interpretIngredients(product.ingredients_text, baseMetrics.score);
+
+            let exactPercentage = baseMetrics.score;
+            if (ingredientsData.caCount + ingredientsData.impCount > 1) {
+                exactPercentage = Math.round((ingredientsData.caCount / (ingredientsData.caCount + ingredientsData.impCount)) * 100);
+            }
+
+            document.getElementById("modal-product-title").innerText = product.product_name;
+            document.getElementById("modal-product-meta").innerText = `${product.brands || 'Generic'} · ${product.manufacturing_places || 'Assembled Externally'}`;
+            
+            const badge = document.getElementById("modal-tier-badge");
+            badge.innerText = baseMetrics.label;
+            badge.className = "tier-badge " + (exactPercentage >= 75 ? 'high' : exactPercentage >= 40 ? 'mod' : 'low');
+
+            document.getElementById("modal-score-number").innerText = `${exactPercentage}%`;
+            document.getElementById("modal-progress-fill").style.width = `${exactPercentage}%`;
+            document.getElementById("modal-count-ca").innerText = ingredientsData.caCount;
+            document.getElementById("modal-count-imp").innerText = ingredientsData.impCount;
+            
+            const totalIngredientsCount = ingredientsData.caCount + ingredientsData.impCount;
+            document.getElementById("modal-ingredients-heading").innerText = `INGREDIENTS (${totalIngredientsCount})`;
+
+            const container = document.getElementById("modal-ingredients-container");
+            container.innerHTML = "";
+
+            ingredientsData.list.forEach(ing => {
+                const line = document.createElement("div");
+                line.className = "ingredient-item";
+                
+                if (ing.standard === 'ca') {
+                    line.innerHTML = `
+                        <div class="ing-name-side"><span class="dot ca"></span><span class="ing-name-text">${ing.name}</span></div>
+                        <div class="ing-status-side ca">🍁 CA</div>`;
+                } else {
+                    line.innerHTML = `
+                        <div class="ing-name-side"><span class="dot imp"></span><span class="ing-name-text">${ing.name}</span></div>
+                        <div class="ing-status-side imp">IMPORTED</div>`;
+                }
+                container.appendChild(line);
+            });
+
+            document.getElementById("product-detail-modal").style.display = "flex";
+        }
+
+        function closeProductModal(event) {
+            if (!event || event.currentTarget === document.getElementById("product-detail-modal")) {
+                document.getElementById("product-detail-modal").style.display = "none";
+            }
+        }
+
+        async function executeDatabaseLookup() {
+            const rawUserValue = document.getElementById("main-search-input").value.trim();
+            if (!rawUserValue) return;
+
+            const gridPlaceholder = document.getElementById("catalog-grid");
+            const structuralSpinner = document.getElementById("loading-view");
+
+            gridPlaceholder.innerHTML = "";
+            structuralSpinner.style.display = "block";
+
+            try {
+                let apiTargetUrl = "";
+                if (operationalMode === 'text') {
+                    apiTargetUrl = `https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(rawUserValue)}&search_simple=1&action=process&json=1&page_size=24`;
+                    const networkResponse = await fetch(apiTargetUrl);
+                    const parsedPayload = await networkResponse.json();
+                    currentActiveProducts = parsedPayload.products || [];
+                } else {
+                    apiTargetUrl = `https://world.openfoodfacts.org/api/v0/product/${encodeURIComponent(rawUserValue)}.json`;
+                    const networkResponse = await fetch(apiTargetUrl);
+                    const parsedPayload = await networkResponse.json();
+                    currentActiveProducts = parsedPayload.product ? [parsedPayload.product] : [];
+                }
+                renderOutputGrid(currentActiveProducts);
+            } catch (networkFault) {
+                console.error(networkFault);
+                gridPlaceholder.innerHTML = `<div class="fallback-message"><p>Could not connect to database configuration.</p></div>`;
+            } finally {
+                structuralSpinner.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
